@@ -1,0 +1,7 @@
+netCDF4
+pandas
+numpy
+plotly
+gsw
+matplotlib
+Pillow

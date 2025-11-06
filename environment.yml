@@ -1,0 +1,25 @@
+name: core_vis_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  # Core Python
+  - python=3.10 
+  - pip
+
+  # Data 
+  - netCDF4
+  - pandas
+  - numpy
+  - gsw
+
+  # Plotting
+  - plotly
+  - matplotlib
+
+  # Image handling (for NOAA logo)
+  - pillow 
+
+  # Notebook
+  - ipython
+  - notebook # If you are using the .ipynb
