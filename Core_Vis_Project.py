@@ -3,7 +3,7 @@
 
 # ### Imports, version checking, global declarations 
 
-# In[38]:
+# In[14]:
 
 
 #basic libraries
@@ -38,6 +38,7 @@ import GDAC_file_info as make_GDAC
 import DMQC_Status as DMQC
 import make_T_S as make_T_S
 import make_profile_plots as prof_plots
+import make_last_profile as last_prof
 
 #global settings
 pd.options.mode.copy_on_write = True
@@ -48,7 +49,7 @@ print("Working directory:", os.getcwd())
 print(f"Plotly Version = {plotly.__version__}")
 
 
-# In[4]:
+# In[15]:
 
 
 WMO_list_active    = [ "4903622", "7901009", "2904010", "2904011", "6999992", "4903904"] 
@@ -57,7 +58,7 @@ WMO_list_gulf      = [ "4903622", "4903624", "4903625", "7901009", "2904010", "2
 WMO_list_caribbean = [ "6999992", "4903904"] 
 
 
-# In[5]:
+# In[3]:
 
 
 export_figs=True
@@ -67,7 +68,7 @@ params_to_run = ['PRES', 'TEMP', 'PSAL', 'DOXY', 'BBP700', 'CHLA', 'PH_IN_SITU_T
 
 # ### Make float data
 
-# In[29]:
+# In[4]:
 
 
 #float dictonary structure refference:
@@ -98,9 +99,46 @@ data_tools.add_activity_status( float_map, missing_prof_threshold= 3)
 data_tools.add_colors( float_map, color_scale="rainbow") 
 
 
+# In[10]:
+
+
+#%store float_map
+
+
+# In[5]:
+
+
+#print("4903622/24/25: R/V Ronald H. Brown") 
+#print("7901009: R/V Unknown")
+#print("2904010/2904011/6999992/4903904: R/V Gunter")
+#print("")
+#
+#for f in float_map.keys(): 
+#    print(f)
+#    age = float_map[f]["NPROF_df"]["JULD"].iloc[-1] - float_map[f]["NPROF_df"]["JULD"].iloc[0]
+#    decimal_years = age/ pd.Timedelta(days=365.25)
+#    print(f"Age: {decimal_years:.2f} years")
+#    print(f"Deployed: {float_map[f]['NPROF_df']['JULD'].iloc[0].strftime('%Y-%m-%d')}")
+#    print(f"Latitude: {float_map[f]['Lat_np'][0]}")
+#    print(f"Longitude: {float_map[f]['Lon_np'][0]}")
+
+
+# ### Last Profile Plots
+
+# In[16]:
+
+
+for f in float_map.keys():
+    fig = last_prof.make_latest_profile_fig( float_map[f], color_scheme)
+    if export_figs: 
+        fig.write_image( 
+            f"{export_path}/{f}/{f}_latest_prof.png",
+            format="png", width=1600, height=800, scale=2 )
+
+
 # ### DMQC Status figure declaration and initalization
 
-# In[65]:
+# In[6]:
 
 
 import DMQC_Status as DMQC
@@ -119,7 +157,7 @@ for f in float_map.keys():
 
 # ### {PARAM}_Multicycle, {PARAM}_QC, and {PARAM}_Anomoly generation and export
 
-# In[42]:
+# In[7]:
 
 
 import make_profile_plots as prof_plots
@@ -152,7 +190,7 @@ for f in float_map.keys():
 
 # ### Maps generation and export
 
-# In[46]:
+# In[8]:
 
 
 import make_map as make_map
@@ -198,7 +236,7 @@ for f in float_map.keys():
 
 # ### Initalizing and declaring GDAC file info
 
-# In[ ]:
+# In[39]:
 
 
 import data_tools as data_tools
